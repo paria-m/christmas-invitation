@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251f">
+  <title>یک دورهمی گرم | دعوت‌نامه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="صفحه اصلی">
+        <span class="brand-mark">✳</span>
+        <span>دورهمیِ ما</span>
+      </a>
+      <span class="top-note">یک دعوت کوچک، برای یک شب قشنگ</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> دعوتی برای یک شب گرم</p>
+          <h1>زمستون، رفاقت<br><em>و کمی حالِ خوب</em></h1>
+          <p class="hero-description">
+            دلمون می‌خواد یه شب ساده و صمیمی کنار هم باشیم؛
+            با نورهای گرم، موسیقی و آدم‌هایی که بودنشون قشنگه.
+          </p>
+          <a class="primary-link" href="#rsvp">اعلام حضور <span>←</span></a>
+        </div>
+        <div class="hero-art">
+          <img
+            src="images/christmas-hero.png"
+            alt="تزئینات گرم و کریسمسی کنار پنجره زمستانی"
+          >
+          <div class="image-label">
+            <span>WINTER</span>
+            <i></i>
+            <span>GATHERING</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="event-strip" aria-label="جزئیات مهمانی">
+        <div><span>تاریخ</span><strong> ۱۰ دی</strong></div>
+        <div><span>ساعت</span><strong>به‌زودی اعلام می‌شه</strong></div>
+        <div><span>ظرفیت</span><strong>محدود و دوستانه</strong></div>
+        <div><span>مکان</span><strong>بعد از تأیید حضور</strong></div>
+      </section>
+
+      <section class="rsvp-section" id="rsvp">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> جای تو کنارمونه</p>
+          <h2>میای پیشمون؟</h2>
+          <p>برای اینکه بتونیم بهتر برنامه‌ریزی کنیم، لطفاً اسم همه‌ی همراهانت رو هم بنویس.</p>
+        </div>
+
+        <form id="rsvpForm" class="form-card">
+          <div class="form-block">
+            <div class="block-heading">
+              <span class="step-number">۰۱</span>
+              <div><h3>اطلاعات مسئول ثبت‌نام</h3><p>این شخص، مسئول هماهنگی و پرداخت گروه خواهد بود.</p></div>
+            </div>
+            <div class="field-grid">
+              <label class="field">
+                <span>نام و نام خانوادگی</span>
+                <input id="contactName" name="contactName" autocomplete="name" placeholder="مثلاً: نیلوفر احمدی" required>
+              </label>
+              <label class="field">
+                <span>شماره موبایل</span>
+                <input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxxx" required>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-block">
+            <div class="block-heading">
+              <span class="step-number">۰۲</span>
+              <div><h3>اسم تمام مهمون‌ها</h3><p>اسم خودت و تک‌تک افرادی که همراهت میان رو وارد کن.</p></div>
+            </div>
+            <div id="guestList" class="guest-list"></div>
+            <button type="button" class="text-button" id="addGuest">＋ افزودن یک مهمون دیگه</button>
+          </div>
+
+          <div class="form-block payment-block">
+            <div class="block-heading">
+              <span class="step-number">۰۳</span>
+              <div><h3>بیعانه‌ی حضور</h3><p>بیعانه برای هر نفر جداگانه محاسبه می‌شه و از سهم نهایی کم خواهد شد.</p></div>
+            </div>
+            <div class="payment-summary">
+              <div class="summary-row"><span>تعداد مهمون‌ها</span><strong id="guestCount">۱ نفر</strong></div>
+              <div class="summary-row"><span>بیعانه‌ی هر نفر</span><strong id="perPerson">۳۰۰٬۰۰۰ تومان</strong></div>
+              <div class="summary-total"><span>مبلغ قابل واریز</span><strong id="totalAmount">۳۰۰٬۰۰۰ <small>تومان</small></strong></div>
+            </div>
+            <div class="bank-card">
+              <div><span class="muted-label">شماره کارت میزبان</span><strong id="cardNumber">  5859-8311-6247-9496</strong></div>
+              <button type="button" class="copy-button" id="copyCard" >کپی</button>
+            </div>
+            <p class="fine-print">بعد از واریز وضعیت حضورت اعلام می‌شه.</p>
+          </div>
+
+
+          <div class="form-block">
+            <div class="block-heading">
+              <span class="step-number">۰۴</span>
+              <div>
+                <h3>رسید واریز</h3>
+                <p>می‌تونی تصویر رسید یا متن پیامک بانکی رو ارسال کنی.</p>
+              </div>
+            </div>
+          
+            <label class="upload-box" for="receipt">
+              <span class="upload-icon">↑</span>
+              <strong id="uploadTitle">انتخاب تصویر یا PDF رسید</strong>
+              <span id="uploadHint">JPG، PNG یا PDF · حداکثر ۵ مگابایت</span>
+              <input
+                id="receipt"
+                name="receipt"
+                type="file"
+                accept="image/jpeg,image/png,application/pdf"
+              >
+            </label>
+          
+            <div class="receipt-divider">
+              <span>یا</span>
+            </div>
+          
+            <label class="field receipt-text-field" for="receiptText">
+              <span>متن پیامک بانکی یا اطلاعات تراکنش</span>
+              <textarea
+                id="receiptText"
+                name="receiptText"
+                rows="5"
+                maxlength="5000"
+                placeholder="متن پیامک واریز یا اطلاعات رسید رو اینجا Paste کن..."
+              ></textarea>
+            </label>
+          
+            <p class="receipt-note">
+              ارسال حداقل یکی از دو مورد بالا الزامی است. می‌تونی هر دو رو هم ارسال کنی.
+            </p>
+          
+            <label class="consent">
+              <input type="checkbox" id="terms">
+              <span>
+                می‌دونم حضورم بعد از تأیید پرداخت قطعی می‌شه و بیعانه طبق شرایط اعلام‌شده قابل استرداد نیست.
+              </span>
+            </label>
+          </div>
+          
+
+          <button class="submit-button" type="submit">ثبت درخواست حضور <span>←</span></button>
+          <p class="form-footnote">اطلاعاتت فقط برای هماهنگی همین دورهمی استفاده می‌شه.</p>
+          <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <span>با مهر، برای یک شب به‌یادموندنی</span>
+      <span class="footer-star">✳</span>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
