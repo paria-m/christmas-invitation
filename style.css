@@ -611,3 +611,126 @@ select {
     align-items: flex-start;
   }
 }
+
+/* New Year Countdown */
+.countdown-section {
+  position: relative;
+  overflow: hidden;
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 42px 24px;
+  text-align: center;
+  color: #f8f3e8;
+  background: linear-gradient(135deg, #14271f, #20392d);
+  border: 1px solid rgba(212, 175, 92, 0.35);
+  border-radius: 24px;
+  box-shadow: 0 14px 35px rgba(15, 35, 25, 0.12);
+}
+
+.countdown-section::before,
+.countdown-section::after {
+  content: "✦";
+  position: absolute;
+  color: rgba(220, 184, 104, 0.35);
+  font-size: 42px;
+}
+
+.countdown-section::before {
+  top: 18px;
+  right: 28px;
+}
+
+.countdown-section::after {
+  bottom: 18px;
+  left: 28px;
+}
+
+.countdown-eyebrow {
+  margin: 0 0 12px;
+  color: #d8b76e;
+  font-size: 11px;
+  letter-spacing: 4px;
+  direction: ltr;
+}
+
+.countdown-section h2 {
+  margin: 0;
+  color: #fffaf0;
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 700;
+}
+
+.countdown-description {
+  margin: 12px 0 28px;
+  color: #d5ddd5;
+  font-size: 14px;
+}
+
+.countdown-timer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(8px, 2.5vw, 22px);
+  direction: ltr;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 65px;
+  gap: 8px;
+}
+
+.countdown-item span {
+  color: #e5c477;
+  font-size: clamp(32px, 7vw, 54px);
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-item small {
+  color: #e6e1d4;
+  font-size: 12px;
+}
+
+.countdown-separator {
+  color: #c9a95f;
+  font-size: clamp(25px, 5vw, 40px);
+  margin-top: -18px;
+}
+
+.countdown-footer {
+  margin: 28px 0 0;
+  color: #d8b76e;
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .countdown-section {
+    margin: 24px 12px;
+    padding: 34px 12px;
+    border-radius: 18px;
+  }
+
+  .countdown-item {
+    min-width: 48px;
+  }
+
+  .countdown-item span {
+    font-size: clamp(27px, 8vw, 38px);
+  }
+
+  .countdown-item small {
+    font-size: 11px;
+  }
+
+  .countdown-timer {
+    gap: 5px;
+  }
+
+  .countdown-separator {
+    font-size: 23px;
+  }
+}
