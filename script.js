@@ -287,3 +287,48 @@ form.addEventListener("submit", async event => {
     submitButton.textContent = originalButtonText;
   }
 });
+
+// New Year Countdown - Tehran Time
+const countdownTarget = new Date(
+  "2026-12-31T17:00:00+03:30"
+).getTime();
+
+const countdownElements = {
+  days: document.getElementById("countdownDays"),
+  hours: document.getElementById("countdownHours"),
+  minutes: document.getElementById("countdownMinutes"),
+  seconds: document.getElementById("countdownSeconds")
+};
+
+const countdownSection = document.getElementById("christmasCountdown");
+
+function updateCountdown() {
+  const now = Date.now();
+  const difference = countdownTarget - now;
+
+  if (difference <= 0) {
+    countdownSection.innerHTML = `
+      <h2>سال نو مبارک! 🎉</h2>
+      <p>به امید سالی پر از شادی و اتفاق‌های قشنگ</p>
+    `;
+    return;
+  }
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((difference / (1000 * 60)) % 60);
+  const seconds = Math.floor((difference / 1000) % 60);
+
+  const formatNumber = number =>
+    String(number).padStart(2, "0");
+
+  countdownElements.days.textContent = formatNumber(days);
+  countdownElements.hours.textContent = formatNumber(hours);
+  countdownElements.minutes.textContent = formatNumber(minutes);
+  countdownElements.seconds.textContent = formatNumber(seconds);
+}
+
+if (countdownSection) {
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+}
