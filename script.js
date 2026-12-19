@@ -1,6 +1,6 @@
 
 const SETTINGS = {
-  depositPerPerson: 300000,
+  depositPerPerson: 1500000,
   maxGuests: 40,
   cardNumber: "5859831162479496",
   apiUrl: "https://script.google.com/macros/s/AKfycbzPY6pdRXB3y0HPjLqtfmL3a1Cr4_3ydw37QV27hAA8WMYJXGLXXDmRLmNp3gRKnLkT/exec"
