@@ -841,3 +841,82 @@ select {
     line-height: 2.1;
   }
 }
+/* Payment section layout */
+.payment-block {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100%;
+  min-width: 0;
+  gap: 20px;
+}
+
+.payment-block > * {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.payment-block .block-heading {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.payment-block .refund-conditions {
+  display: block;
+}
+
+.payment-block .payment-summary {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 12px;
+}
+
+.payment-block .summary-row,
+.payment-block .summary-total {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.payment-block .bank-card {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.payment-block .bank-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.payment-block #cardNumber {
+  overflow-wrap: anywhere;
+  direction: ltr;
+}
+
+@media (max-width: 480px) {
+  .payment-block {
+    gap: 16px;
+  }
+
+  .payment-block .summary-row,
+  .payment-block .summary-total {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
