@@ -1,7 +1,6 @@
 
 const SETTINGS = {
   depositPerPerson: 1500000,
-  maxGuests: 40,
   cardNumber: "5859831162479496",
   apiUrl: "https://script.google.com/macros/s/AKfycbzPY6pdRXB3y0HPjLqtfmL3a1Cr4_3ydw37QV27hAA8WMYJXGLXXDmRLmNp3gRKnLkT/exec"
 };
@@ -56,8 +55,6 @@ function addGuestRow(value = "") {
 }
 
 
-
-
 function updateSummary() {
   const companionCount = guestList.children.length;
   const totalCount = companionCount + 1;
@@ -70,11 +67,16 @@ function updateSummary() {
   totalAmount.innerHTML =
     `${formatMoney(totalCount * SETTINGS.depositPerPerson)} <small>تومان</small>`;
 
+  const eventPrice = document.getElementById("eventPrice");
+
+  if (eventPrice) {
+    eventPrice.textContent =
+      `${formatMoney(SETTINGS.depositPerPerson)} تومان`;
+  }
+
   [...guestList.children].forEach((row, i) => {
     row.querySelector(".guest-index").textContent =
       formatMoney(i + 2);
-
-    row.querySelector("button").style.visibility = "visible";
   });
 }
 updateSummary();
@@ -319,8 +321,11 @@ function updateCountdown() {
   const minutes = Math.floor((difference / (1000 * 60)) % 60);
   const seconds = Math.floor((difference / 1000) % 60);
 
-  const formatNumber = number =>
-    String(number).padStart(2, "0");
+const formatNumber = number =>
+  new Intl.NumberFormat("fa-IR", {
+    minimumIntegerDigits: 2,
+    useGrouping: false
+  }).format(number);
 
   countdownElements.days.textContent = formatNumber(days);
   countdownElements.hours.textContent = formatNumber(hours);
