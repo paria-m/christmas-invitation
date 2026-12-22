@@ -734,3 +734,58 @@ select {
     font-size: 23px;
   }
 }
+/* Mobile price and number layout */
+
+.payment-summary {
+  width: 100%;
+  min-width: 0;
+}
+
+.summary-row,
+.summary-total {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.summary-row strong,
+.summary-total strong {
+  direction: rtl;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.bank-card {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.bank-card strong {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  letter-spacing: 1px;
+}
+
+.event-strip strong {
+  overflow-wrap: anywhere;
+}
+
+.countdown-timer {
+  direction: ltr;
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  .summary-total strong {
+    font-size: 17px;
+  }
+
+  .summary-row {
+    align-items: flex-start;
+  }
+
+  .bank-card {
+    align-items: center;
+  }
+}
